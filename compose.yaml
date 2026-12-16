@@ -1,0 +1,21 @@
+services:
+  emby-media-downloader:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PORT: "8080"
+      BIND_HOST: "0.0.0.0"
+      # Restrict which Emby hostnames users may connect to (comma-separated).
+      # EMBY_ALLOWED_HOSTS: "emby.example.com"
+      # Optional bearer token required on /api/emby/* routes for single-user or extension pairing.
+      # SERVICE_API_TOKEN: "replace-with-a-random-secret"
+      # Optional base64-encoded 32-byte AES-256-GCM key for persisted Emby sessions.
+      # SESSION_ENCRYPTION_KEY_BASE64: ""
+      DOWNLOAD_DIR: "/data/downloads"
+      STATE_DIR: "/data/state"
+      MAX_PARALLEL_JOBS: "2"
+      DOWNLOAD_SEGMENTS: "4"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped

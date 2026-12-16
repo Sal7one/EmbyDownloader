@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Emby Media Downloader</title>
+  <link rel="icon" href="icons/download.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/download.svg" width="32" height="32" alt="">
+      <div>
+        <h1>Emby Media Downloader</h1>
+        <p class="subtitle">Original files and cleaned SubRip subtitles</p>
+      </div>
+    </div>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme" title="Switch color theme">
+      <span id="theme-label">Light</span>
+    </button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Downloader sections">
+    <button id="tab-video" class="tab" type="button" role="tab" aria-selected="true" aria-controls="panel-video">Video</button>
+    <button id="tab-server" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-server" tabindex="-1">Server</button>
+    <button id="tab-settings" class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-settings" tabindex="-1">Settings</button>
+  </nav>
+
+  <main>
+    <p id="message" class="banner" role="status" aria-live="polite" hidden></p>
+
+    <section id="panel-video" role="tabpanel" aria-labelledby="tab-video">
+      <article class="card">
+        <p class="context-label" id="target-label">Checking Emby tab...</p>
+        <h2 id="title" dir="auto">Finding your video...</h2>
+        <p id="detail" class="muted">Open a movie or episode details page, or start playback in Emby.</p>
+        <p id="metadata" class="meta" hidden></p>
+
+        <div class="action-stack">
+          <button id="download" class="btn primary" type="button" disabled>Download original video</button>
+          <div class="action-row">
+            <button id="chunks" class="btn secondary" type="button" disabled>Fetch chunks</button>
+            <button id="send-server" class="btn secondary" type="button" hidden disabled>Send to server</button>
+          </div>
+        </div>
+        <p id="chunk-detail" class="caption" hidden></p>
+      </article>
+
+      <section id="subtitles-section" class="block" hidden>
+        <div class="section-head">
+          <h3>Text subtitles</h3>
+          <button id="download-all-subs" class="btn compact" type="button">Download all .srt</button>
+        </div>
+        <p id="picture-sub-note" class="caption" hidden></p>
+        <ul id="subtitle-list" class="sub-list"></ul>
+      </section>
+
+      <section id="recent-section" class="block" hidden>
+        <h3>Recent browser downloads</h3>
+        <div id="recent"></div>
+      </section>
+    </section>
+
+    <section id="panel-server" role="tabpanel" aria-labelledby="tab-server" hidden>
+      <article id="server-empty" class="card" hidden>
+        <h2>Companion server not configured</h2>
+        <p class="muted">Add your self-hosted server address in Settings to queue background resumable downloads and full seasons.</p>
+        <button id="go-settings" class="btn secondary" type="button">Open Settings</button>
+      </article>
+
+      <div id="server-connected" hidden>
+        <article class="card server-summary">
+          <div class="section-head">
+            <h2 id="server-heading">Companion server</h2>
+            <button id="refresh-server" class="btn compact" type="button">Refresh</button>
+          </div>
+          <p id="server-state-text" class="muted">Checking connection...</p>
+        </article>
+
+        <section class="block">
+          <h3>Server jobs</h3>
+          <p id="server-jobs-empty" class="muted" hidden>No server jobs yet. Select a video or season on Emby and click Send to server.</p>
+          <div id="server-jobs"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+      <form id="settings-form" class="card form-stack">
+        <h2>Companion server and subtitles</h2>
+
+        <div class="field">
+          <label for="companion-url">Companion server URL</label>
+          <input id="companion-url" name="companionUrl" type="url" placeholder="http://127.0.0.1:8080" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="companion-token">API bearer token (optional)</label>
+          <input id="companion-token" name="companionApiToken" type="password" placeholder="Matches SERVICE_API_TOKEN" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="companion-user">User ID header (optional)</label>
+          <input id="companion-user" name="companionUserId" type="text" placeholder="owner" autocomplete="off" spellcheck="false">
+        </div>
+
+        <fieldset class="checkbox-group">
+          <legend>Subtitle processing</legend>
+          <label class="check-row" for="clean-subtitles">
+            <input id="clean-subtitles" type="checkbox" checked>
+            <span>Normalize downloaded subtitles to strict SubRip (.srt)</span>
+          </label>
+          <label class="check-row" for="strip-tags">
+            <input id="strip-tags" type="checkbox">
+            <span>Strip HTML and ASS styling tags from subtitle text</span>
+          </label>
+        </fieldset>
+
+        <div class="action-row">
+          <button id="save-settings" class="btn primary" type="submit">Save settings</button>
+          <button id="test-server" class="btn secondary" type="button">Test connection</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>Uses your current Emby sign-in. No telemetry or analytics.</span>
+  </footer>
+
+  <script src="core.js"></script>
+  <script src="companion.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Emby Media Downloader - Fetch Original Chunks</title>
+  <link rel="icon" href="icons/download.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="chunk.css">
+</head>
+<body>
+  <header class="page-head">
+    <div class="brand">
+      <img src="icons/download.svg" width="40" height="40" alt="">
+      <div>
+        <h1>Fetch original chunks</h1>
+        <p class="subtitle">Parallel byte-range transfer with strong ETag verification</p>
+      </div>
+    </div>
+    <button id="theme-toggle" class="btn secondary compact" type="button" aria-label="Switch color theme">Light</button>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="video">
+      <p class="mode" id="mode">Reading playback...</p>
+      <h2 id="video" dir="auto">Finding your video...</h2>
+      <p id="status" role="status" aria-live="polite">Preparing a separate transfer session.</p>
+      <progress id="progress" aria-label="Chunk download progress"></progress>
+      <div class="stats">
+        <span id="count">0 chunks</span>
+        <span id="size">0 MB</span>
+      </div>
+
+      <label id="sub-opt-row" class="check-row" for="include-subs" hidden>
+        <input id="include-subs" type="checkbox" checked>
+        <span id="sub-opt-label">Also save cleaned SubRip (.srt) text subtitles</span>
+      </label>
+
+      <div class="actions">
+        <button id="allow" class="btn primary" type="button" hidden>Allow server access and start</button>
+        <button id="pause" class="btn primary" type="button" hidden>Pause</button>
+        <button id="cancel" class="btn secondary" type="button" hidden>Cancel</button>
+      </div>
+    </section>
+
+    <p class="hint">Keep this tab open until the file finishes saving. You can switch back to Emby and keep watching.</p>
+    <p class="hint">Saves the exact original file, including audio tracks and embedded subtitles. Temporary cached chunks are cleared once saved.</p>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="subrip.js"></script>
+  <script src="chunks.js"></script>
+  <script src="chunk-store.js"></script>
+  <script src="chunk-runner.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "emby-media-downloader-extension",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Firefox extension to download original Emby videos, cleaned SubRip subtitles, parallel range chunks, or hand off to the companion download server.",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "lint": "node scripts/check.cjs",
+    "build": "node scripts/check.cjs && node scripts/build.cjs"
+  }
+}

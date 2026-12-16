@@ -1,0 +1,25 @@
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log
+
+# Gradle / Kotlin server
+server/.gradle/
+server/build/
+!server/gradle/wrapper/gradle-wrapper.jar
+server/data/
+
+# Firefox extension
+extension/dist/
+extension/node_modules/
+extension/web-ext-artifacts/
+*.xpi
+*.zip
+
+# Local secrets and runtime state
+.env
+.env.*
+*.key
+*.pem
+*.token

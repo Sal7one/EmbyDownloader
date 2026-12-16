@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Emby Media Downloader",
+  "version": "2.0.0",
+  "description": "Download original Emby videos and cleaned SubRip subtitles, assemble parallel byte-range chunks, or queue jobs on a self-hosted download server.",
+  "permissions": ["downloads", "scripting", "storage", "activeTab"],
+  "host_permissions": ["https://app.emby.media/*"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "background": {
+    "scripts": ["core.js", "subrip.js", "companion.js", "emby.js", "background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://app.emby.media/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Emby Media Downloader",
+    "default_popup": "popup.html",
+    "default_icon": "icons/download.svg"
+  },
+  "icons": {
+    "48": "icons/download.svg",
+    "96": "icons/download.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "emby-media-downloader@local.invalid",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}
